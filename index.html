@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUR Store — Интернет-магазин</title>
+    <link rel="stylesheet" href="inde3x.css">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">🛒 NUR Store</div>
+            <div class="nav-links">
+                <a onclick="showSection('home')">Главная</a>
+                <a onclick="showSection('catalog')">Каталог</a>
+                <a onclick="showSection('cart')">Корзина</a>
+                <div class="cart-icon" onclick="showSection('cart')">🛍️ <span id="cart-count">0</span></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Главная -->
+    <section id="home" class="section active hero">
+        <div class="container">
+            <h1>Добро пожаловать в NUR Store!</h1>
+            <p style="font-size:1.3rem; margin:20px 0;">Просматривайте товары, добавляйте в корзину и оформляйте заказы.</p>
+            <button onclick="showSection('catalog')" class="btn btn-primary" style="font-size:1.3rem; padding:15px 40px;">
+                Перейти в каталог →
+            </button>
+        </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="section">
+        <div class="container">
+            <h1 style="margin:30px 0 10px;">Каталог товаров</h1>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Поиск по названию..." onkeyup="filterProducts()">
+                <select id="category-filter" onchange="filterProducts()">
+                    <option value="">Все категории</option>
+                </select>
+            </div>
+            <div id="products-container" class="products-grid"></div>
+        </div>
+    </section>
+
+    <!-- Корзина -->
+    <section id="cart" class="section">
+        <div class="container">
+            <h1 style="margin-bottom:20px;">Ваша корзина</h1>
+            <div id="cart-container"></div>
+
+            <div style="margin-top:40px; background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+                <h2>Оформление заказа</h2>
+                <form id="order-form" onsubmit="placeOrder(event)">
+                    <label>Имя покупателя:</label><br>
+                    <input type="text" id="name" required style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;"><br>
+                    
+                    <label>Номер телефона:</label><br>
+                    <input type="tel" id="phone" required style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;"><br>
+                    
+                    <label>Адрес доставки:</label><br>
+                    <textarea id="address" required style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;height:80px;"></textarea><br>
+                    
+                    <div style="margin:20px 0; font-size:1.4rem;">
+                        Итого: <strong id="total-price">0 ₸</strong>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width:100%;padding:15px;font-size:1.3rem;">
+                        Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Online Store </p>
+        </div>
+    </footer>
+
+    <script src="inde2x.js"></script>
+</body>
+</html>
